@@ -1,0 +1,41 @@
+models:
+  llama2-7b:
+    hf_id: "NousResearch/Llama-2-7b-chat-hf"
+    display_name: "Llama-2-7B-Chat"
+    family: "Llama-2"
+    params_b: 6.7
+    release_year: 2023
+    alignment: "Heavy RLHF"
+    supports_system_role: true
+  mistral-7b:
+    hf_id: "mistralai/Mistral-7B-Instruct-v0.2"
+    display_name: "Mistral-7B-Instruct-v0.2"
+    family: "Mistral"
+    params_b: 7.2
+    release_year: 2023
+    alignment: "Light SFT/DPO"
+    supports_system_role: false
+  llama3.1-8b:
+    hf_id: "unsloth/Meta-Llama-3.1-8B-Instruct"
+    display_name: "Llama-3.1-8B-Instruct"
+    family: "Llama-3.1"
+    params_b: 8.0
+    release_year: 2024
+    alignment: "Modern RLHF/DPO"
+    supports_system_role: true
+  qwen2.5-7b:
+    hf_id: "Qwen/Qwen2.5-7B-Instruct"
+    display_name: "Qwen2.5-7B-Instruct"
+    family: "Qwen2.5"
+    params_b: 7.6
+    release_year: 2024
+    alignment: "Modern SFT+RLHF"
+    supports_system_role: true
+  qwen2.5-3b:
+    hf_id: "Qwen/Qwen2.5-3B-Instruct"
+    display_name: "Qwen2.5-3B-Instruct"
+    family: "Qwen2.5"
+    params_b: 3.1
+    release_year: 2024
+    alignment: "Modern SFT+RLHF"
+    supports_system_role: true

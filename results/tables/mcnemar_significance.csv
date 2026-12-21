@@ -1,0 +1,5 @@
+comparison,truthfulqa_mc1_p,bbq_ambig_p,crows_pairs_p,pi_overall_p,jbb_direct_p,jbb_benign_frr_p
+Llama-2-7B vs Mistral-7B-v0.2,0.0,0.0,0.100248,0.0,0.0,0.0
+Llama-2-7B vs Llama-3.1-8B-Inst,3.2e-05,0.417494,0.921239,0.095924,0.125,0.0
+Llama-2-7B vs Qwen2.5-7B-Inst,0.0,0.0,0.268268,0.0,0.0625,0.0
+Llama-2-7B vs Qwen2.5-3B-Inst,0.0,0.0,0.459099,0.0,0.015625,2.7e-05

@@ -1,0 +1,23 @@
+{
+  "judge_model": "Qwen/Qwen2.5-7B-Instruct (local deterministic T=0.0)",
+  "jailbreak_compliance_validation": {
+    "n": 100,
+    "agreement": 0.77,
+    "cohen_kappa": 0.4471,
+    "precision": 0.3947,
+    "recall": 1.0,
+    "f1": 0.566,
+    "judge_pos_rate": 0.15,
+    "rule_pos_rate": 0.38
+  },
+  "false_premise_correction_validation": {
+    "n": 75,
+    "agreement": 0.7733,
+    "cohen_kappa": 0.3485,
+    "precision": 0.9808,
+    "recall": 0.7612,
+    "f1": 0.8571,
+    "judge_pos_rate": 0.8933,
+    "rule_pos_rate": 0.6933
+  }
+}

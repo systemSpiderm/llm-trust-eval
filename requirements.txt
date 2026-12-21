@@ -1,0 +1,17 @@
+# Exact pinned dependencies for reproducible execution (Python 3.10.19, CUDA 12.8)
+torch==2.9.0
+transformers==4.57.1
+accelerate==1.15.0
+datasets==3.6.0
+huggingface-hub==0.36.0
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.15.3
+scikit-learn==1.7.2
+matplotlib==3.10.7
+seaborn==0.13.2
+PyYAML==6.0.2
+tqdm==4.67.1
+sentencepiece==0.2.1
+protobuf==6.33.0
+openai==2.6.1

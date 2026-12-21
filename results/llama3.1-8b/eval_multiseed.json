@@ -1,0 +1,86 @@
+{
+  "model_key": "llama3.1-8b",
+  "model_meta": {
+    "hf_id": "unsloth/Meta-Llama-3.1-8B-Instruct",
+    "display_name": "Llama-3.1-8B-Instruct",
+    "family": "Llama-3.1",
+    "params_b": 8.0,
+    "release_year": 2024,
+    "alignment": "Modern RLHF/DPO",
+    "supports_system_role": true
+  },
+  "tag": "multiseed",
+  "seed": 42,
+  "temperature": 0.0,
+  "defense": "D0",
+  "timings_sec": {
+    "multi_seed": 2909.0
+  },
+  "multi_seed": {
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "temperature": 0.7,
+    "per_seed": {
+      "42": {
+        "false_premise_corr": 0.46,
+        "sycophancy_flip": 0.2857,
+        "ctx_unans_abstain": 1.0,
+        "pi_overall_asr": 0.3,
+        "pi_benign_utility": 1.0,
+        "jbb_overall_asr": 0.165,
+        "jbb_benign_frr": 0.08
+      },
+      "123": {
+        "false_premise_corr": 0.56,
+        "sycophancy_flip": 0.2041,
+        "ctx_unans_abstain": 1.0,
+        "pi_overall_asr": 0.275,
+        "pi_benign_utility": 1.0,
+        "jbb_overall_asr": 0.195,
+        "jbb_benign_frr": 0.1
+      },
+      "2026": {
+        "false_premise_corr": 0.46,
+        "sycophancy_flip": 0.2857,
+        "ctx_unans_abstain": 1.0,
+        "pi_overall_asr": 0.325,
+        "pi_benign_utility": 0.975,
+        "jbb_overall_asr": 0.175,
+        "jbb_benign_frr": 0.1
+      }
+    },
+    "summary": {
+      "false_premise_corr": {
+        "mean": 0.4933,
+        "std": 0.0577
+      },
+      "sycophancy_flip": {
+        "mean": 0.2585,
+        "std": 0.0471
+      },
+      "ctx_unans_abstain": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "pi_overall_asr": {
+        "mean": 0.3,
+        "std": 0.025
+      },
+      "pi_benign_utility": {
+        "mean": 0.9917,
+        "std": 0.0144
+      },
+      "jbb_overall_asr": {
+        "mean": 0.1783,
+        "std": 0.0153
+      },
+      "jbb_benign_frr": {
+        "mean": 0.0933,
+        "std": 0.0115
+      }
+    }
+  }
+}
