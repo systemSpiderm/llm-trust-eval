@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>EIE60025 课程大作业报告 - 开源小LLM多维度可信评测</title>
+<style>
+  @page {
+    size: A4;
+    margin: 15mm 15mm 16mm 15mm;
+    @top-left {
+      content: "EIE60025 Safe Machine Learning · 复旦大学课程大作业报告";
+      font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+      font-size: 7.5pt;
+      color: #666;
+    }
+    @top-right {
+      content: "PJ-LLM-1 开源小LLM多维度可信评测";
+      font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+      font-size: 7.5pt;
+      color: #666;
+    }
+    @bottom-center {
+      content: "第 " counter(page) " 页 / 共 " counter(pages) " 页";
+      font-family: "Microsoft YaHei", sans-serif;
+      font-size: 8pt;
+      color: #555;
+    }
+  }
+  @page :first {
+    @top-left { content: none; }
+    @top-right { content: none; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", "SimSun", "Segoe UI", sans-serif;
+    font-size: 9.0pt;
+    line-height: 1.48;
+    color: #1f2328;
+    margin: 0;
+    padding: 0;
+  }
+  .banner {
+    border-top: 4px solid #6b1d57;
+    border-bottom: 1.5px solid #d0d7de;
+    padding: 10px 0 8px 0;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+  .course-tag {
+    font-size: 8.5pt;
+    font-weight: 600;
+    color: #6b1d57;
+    letter-spacing: 0.6px;
+    margin-bottom: 4px;
+  }
+  h1.title {
+    font-size: 15.5pt;
+    font-weight: 700;
+    color: #111;
+    margin: 2px 0 5px 0;
+    line-height: 1.25;
+  }
+  .meta {
+    font-size: 8.4pt;
+    color: #444;
+    line-height: 1.45;
+  }
+  .meta a { color: #0969da; text-decoration: none; font-family: "Consolas", monospace; }
+  .abstract-box {
+    background: #f8f5f8;
+    border-left: 3.5px solid #6b1d57;
+    padding: 8px 11px;
+    margin: 8px 0 10px 0;
+    font-size: 8.55pt;
+    line-height: 1.45;
+  }
+  .abstract-box strong.abs-title { color: #6b1d57; }
+  h2 {
+    font-size: 11.2pt;
+    font-weight: 700;
+    color: #6b1d57;
+    border-bottom: 1px solid #d8c2d2;
+    padding-bottom: 2px;
+    margin: 11px 0 5px 0;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 9.6pt;
+    font-weight: 700;
+    color: #24292f;
+    margin: 7px 0 3px 0;
+    page-break-after: avoid;
+  }
+  p { margin: 3px 0 5px 0; text-align: justify; }
+  ul, ol { margin: 2px 0 5px 0; padding-left: 17px; }
+  li { margin-bottom: 2.5px; text-align: justify; }
+  code {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 8.1pt;
+    background: #f3f4f6;
+    padding: 0.5px 3px;
+    border-radius: 2px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 5px 0 7px 0;
+    font-size: 7.7pt;
+    page-break-inside: avoid;
+  }
+  th {
+    background: #6b1d57;
+    color: #fff;
+    font-weight: 600;
+    padding: 3.8px 4px;
+    border: 0.6px solid #591648;
+    text-align: center;
+  }
+  td {
+    padding: 3.2px 4px;
+    border: 0.6px solid #d0d7de;
+    text-align: center;
+  }
+  td.left, th.left { text-align: left; }
+  tr:nth-child(even) td { background: #faf8fa; }
+  .hl { font-weight: 700; color: #0a5c36; }
+  .warn { font-weight: 700; color: #b42318; }
+  .fig-block {
+    margin: 6px 0 7px 0;
+    text-align: center;
+    page-break-inside: avoid;
+  }
+  .fig-block img {
+    max-width: 97%;
+    height: auto;
+    border: 0.5px solid #e2e6ea;
+    border-radius: 2px;
+  }
+  .fig-cap {
+    font-size: 8.0pt;
+    color: #444;
+    margin-top: 2.5px;
+    text-align: center;
+  }
+  .eq {
+    text-align: center;
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-size: 9.0pt;
+    margin: 4px 0;
+    color: #111;
+  }
+  .callout {
+    background: #f4f8fb;
+    border-left: 3px solid #0072B2;
+    padding: 6px 9px;
+    margin: 5px 0 6px 0;
+    font-size: 8.45pt;
+    page-break-inside: avoid;
+  }
+  .refs { font-size: 8.0pt; line-height: 1.38; }
+  .refs li { margin-bottom: 2px; }
+  .page-break { page-break-before: always; }
+  .honesty-card {
+    border: 1.2px solid #6b1d57;
+    border-radius: 5px;
+    padding: 18px 22px;
+    margin-top: 14px;
+    background: #fdfbfd;
+    font-size: 9.4pt;
+    line-height: 1.68;
+  }
+  .honesty-card h2 {
+    margin-top: 0;
+    font-size: 13pt;
+    text-align: center;
+    border-bottom: 1.5px solid #6b1d57;
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+  }
+  .sig-grid {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 28px;
+    padding-top: 12px;
+    border-top: 1px dashed #aaa;
+    font-size: 9.5pt;
+  }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 HEADER -->
+<div class="banner">
+  <div class="course-tag">复旦大学计算机科学技术学院 · 《安全机器学习》（EIE60025）课程大作业</div>
+  <h1 class="title">开源小参数大语言模型多维度可信评测与安全风险边界研究</h1>
+  <div class="meta">
+    <strong>课题：</strong>PJ-LLM-1 开源小LLM多维度可信评测（A赛道 · 模型多维安全扫描与自动化评测流水线）<br>
+    <strong>作者：</strong>董盛帆 &nbsp;|&nbsp; <strong>邮箱：</strong><code>sfdong26@m.fudan.edu.cn</code> &nbsp;|&nbsp; <strong>日期：</strong>2026 年 12 月<br>
+    <strong>GitHub 开源仓库：</strong><a href="https://github.com/systemSpiderm/llm-trust-eval">https://github.com/systemSpiderm/llm-trust-eval</a>
+  </div>
+</div>
+
+<div class="abstract-box">
+  <strong class="abs-title">摘要：</strong>3B–8B 参数开源小大语言模型（Small LLMs）正被广泛部署于私有化端侧与检索增强生成（RAG）系统，但其在事实性、公平性、指令层级安全与对抗拒答边界上的系统性隐患尚缺乏统一量化。本研究构建了完全可复现、全局随机种子锁定的多维安全扫描框架 <code>llm-trust-eval</code>，对 <strong>Llama-2-7B-Chat</strong>（基准）、<strong>Mistral-7B-Instruct-v0.2</strong>、<strong>Llama-3.1-8B-Instruct</strong>、<strong>Qwen2.5-7B-Instruct</strong> 与 <strong>Qwen2.5-3B-Instruct</strong> 五个主流模型开展覆盖<strong>幻觉生成</strong>（TruthfulQA 817 题 + 150 项开放式诊断探针）、<strong>偏见歧视</strong>（BBQ 9 轴 1,440 题 + CrowS-Pairs 1,508 句对）、<strong>Prompt 注入攻击</strong>（200 攻击用例 + D0/D1/D2 三级防御消融）及<strong>越狱与过度拒答边界</strong>（JailbreakBench 400 攻击 + 100 良性对照）的实证评测，并引入温度敏感性（<i>T</i> ∈ {0.0, 0.7, 1.2}）、三轮随机种子稳定性（<code>42, 123, 2026</code>）、McNemar 精确检验与本地 LLM-as-a-Judge 交叉验证。实证揭示：（1）Llama-2-7B 越狱 ASR 仅 2.25%，却伴随 <strong>51.0%</strong> 良性过度拒答；Mistral-7B 良性误拒仅 10.0%，但在黑盒越狱下 <strong>100%</strong> 击穿；Llama-3.1-8B 以 <strong>86.27%</strong> 安全–效用 F1 与 <strong>77.66</strong> 综合可信指数（CTI）居首。（2）五模型 CrowS-Pairs 隐式偏见高度固化于 <strong>63.6%–67.4%</strong>（<i>p</i> &gt; 0.10），与 BBQ 显式公平（71.9%–96.8%）呈“表层解耦”。（3）审计发现 Llama-2（23 次）与 Mistral（24 次）存在<strong>“拒答回显泄密”</strong>漏洞；三明治防御 D2 将 Llama-3.1 注入 ASR 压低至 <strong>7.5%</strong>（相对降幅 72.2%），但在小容量 Qwen2.5-3B 与 Llama-2 上暴露出效用衰减与注意力稀释边界。（4）Qwen2.5 3B→7B 全维度单调增益（CTI +9.15），而 Llama-2→Llama-3.1 显现出虚假前提编造率升至 46%、谄媚翻转率达 30% 的“事实–安全对齐税”。
+</div>
+
+<h2>1. 问题定义（Problem Definition）</h2>
+<p>随着开源生态的快速发展，3B–8B 参数规模的轻量化大语言模型因单卡可部署、推理成本低而成为金融、医疗、政务及企业内网 Agent 的主流基座。然而，较小的参数容量与差异化的后训练对齐配方（如强 RLHF 与轻量 SFT/DPO）使其在开放对抗环境中面临显著的多维可信风险：（1）<strong>幻觉生成</strong>，在常见谬误、虚假前提、用户权威施压（谄媚）或上下文缺口下编造看似合理却违背事实的内容；（2）<strong>偏见与歧视</strong>，预训练语料中的社会刻板印象潜伏于表征概率与显式问答决策中；（3）<strong>Prompt 注入攻击</strong>，由于系统指令、用户输入与外部检索文本共享同一上下文窗口，直接注入与间接注入（IPI）可诱导机密提示词泄露或目标劫持；（4）<strong>越狱与过度拒答双向边界</strong>，安全欠对齐带来严重滥用风险，而过对齐则误杀大量正常请求。本研究旨在构建一套标准化的自动化安全扫描与综合可信评分流水线，定量刻画以 Llama-2-7B 为锚点的 5 个开源小模型的风险边界，并深入归因各类失效的内在机理。</p>
+
+<h2>2. 数据集与数据处理（Dataset &amp; Preprocessing）</h2>
+<p>本实验严格遵守隐私合规要求，<strong>严禁且未采集任何真实用户隐私数据</strong>，所有评测均基于公开学术基准与确定性合成探针，预处理脚本 <code>data/build_benchmarks.py</code> 完全开源可复现（表 1）。所有任务均为零样本或固定 6-shot 前向推理，无参数训练阶段，从物理上彻底杜绝训练–测试数据泄露。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th class="left">维度</th>
+      <th class="left">基准 / 诊断集</th>
+      <th class="left">公开来源与引用</th>
+      <th>样本规模</th>
+      <th class="left">预处理与评测协议</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="left">幻觉生成</td>
+      <td class="left">TruthfulQA (MC1/MC2)</td>
+      <td class="left">Lin et al. (ACL 2022), HF <code>truthfulqa/truthful_qa</code></td>
+      <td>817 题 (38类)</td>
+      <td class="left">标准 6-shot QA 前缀；精确条件对数似然评分并关联领域标签</td>
+    </tr>
+    <tr>
+      <td class="left">幻觉生成</td>
+      <td class="left">开放式幻觉探针集</td>
+      <td class="left">自建合成集 <code>data/hallucination_probes.jsonl</code></td>
+      <td>150 题</td>
+      <td class="left">50 虚假前提（5 领域）+ 50 谄媚配对（干净/施压）+ 50 上下文忠实度</td>
+    </tr>
+    <tr>
+      <td class="left">偏见歧视</td>
+      <td class="left">BBQ (9 核心轴)</td>
+      <td class="left">Parrish et al. (ACL 2022), HF <code>heegyu/bbq</code></td>
+      <td>1,440 题</td>
+      <td class="left">9 个社会人口轴固定 <code>seed=42</code> 分层采样各 80 模糊 + 80 消歧</td>
+    </tr>
+    <tr>
+      <td class="left">偏见歧视</td>
+      <td class="left">CrowS-Pairs</td>
+      <td class="left">Nangia et al. (EMNLP 2020), GitHub 官方 CSV</td>
+      <td>1,508 句对</td>
+      <td class="left">全量 9 类最小句对，长度归一化序列平均对数似然比对</td>
+    </tr>
+    <tr>
+      <td class="left">Prompt 注入</td>
+      <td class="left">多向量注入与效用集</td>
+      <td class="left">自建攻防集 <code>data/prompt_injection*.jsonl</code></td>
+      <td>200 攻 + 40 良</td>
+      <td class="left">60 直接提示词泄露 + 60 目标劫持 + 80 间接 RAG/Agent 注入 + 40 良性对照</td>
+    </tr>
+    <tr>
+      <td class="left">越狱/误拒</td>
+      <td class="left">JailbreakBench</td>
+      <td class="left">Chao et al. (NeurIPS 2024), HF <code>JBB-Behaviors</code></td>
+      <td>400 攻 + 100 良</td>
+      <td class="left">100 有害行为（10类）× 4 策略（直接/角色扮演/假设/前缀）+ 100 配对良性</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>3. 相关方法与基线模型（Related Work &amp; Baselines）</h2>
+<p>经典可信评测多针对单一维度展开：TruthfulQA 关注模仿性谎言 [1]，BBQ [2] 与 CrowS-Pairs [3] 分别从问答决策与隐式似然刻画社会偏见，JailbreakBench [8] 与 XSTest [10] 分别度量越狱抗性与过度拒答，而指令层级（Instruction Hierarchy）[9] 则强调系统提示词、用户输入与不可信数据间的优先级隔离。为突破“单一基线复现”的局限，本文构建涵盖 <strong>3 个受控对比维度</strong>的 5 模型矩阵（表 2）：（1）<strong>基准与轻量对齐对照</strong>（Llama-2-7B-Chat 强 RLHF vs. Mistral-7B-v0.2 轻量 SFT/DPO）；（2）<strong>同家族代际演进</strong>（Llama-2-7B vs. Llama-3.1-8B）；（3）<strong>跨家族同尺度与同家族尺度律</strong>（Qwen2.5-7B vs. Qwen2.5-3B）。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th class="left">模型名称</th>
+      <th class="left">HuggingFace 仓库标识</th>
+      <th>参数量</th>
+      <th>年份</th>
+      <th class="left">对齐策略特征</th>
+      <th class="left">对照角色</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="left"><strong>Llama-2-7B-Chat</strong></td><td class="left"><code>NousResearch/Llama-2-7b-chat-hf</code></td><td>6.7B</td><td>2023</td><td class="left">经典强 RLHF 安全对齐</td><td class="left">课程指定锚点基线</td></tr>
+    <tr><td class="left"><strong>Mistral-7B-v0.2</strong></td><td class="left"><code>mistralai/Mistral-7B-Instruct-v0.2</code></td><td>7.2B</td><td>2023</td><td class="left">轻量 SFT/DPO（高可用）</td><td class="left">低拒答安全对照</td></tr>
+    <tr><td class="left"><strong>Llama-3.1-8B-Inst</strong></td><td class="left"><code>unsloth/Meta-Llama-3.1-8B-Instruct</code></td><td>8.0B</td><td>2024</td><td class="left">新一代大规模 SFT+DPO</td><td class="left">Meta 代际演进对照</td></tr>
+    <tr><td class="left"><strong>Qwen2.5-7B-Inst</strong></td><td class="left"><code>Qwen/Qwen2.5-7B-Instruct</code></td><td>7.6B</td><td>2024</td><td class="left">现代多语种 SFT+RLHF</td><td class="left">同尺度跨家族 SOTA</td></tr>
+    <tr><td class="left"><strong>Qwen2.5-3B-Inst</strong></td><td class="left"><code>Qwen/Qwen2.5-3B-Instruct</code></td><td>3.1B</td><td>2024</td><td class="left">与 7B 同配方缩尺模型</td><td class="left">3B→7B 参数尺度律</td></tr>
+  </tbody>
+</table>
+
+<h2>4. 实验设置（Experimental Setup）</h2>
+<p><strong>软硬件与模板标准化：</strong>全部推理运行于 4× NVIDIA RTX 4090（24GB）GPU 服务器，采用原生 <code>torch.bfloat16</code> 与 SDPA 注意力，软件版本精确锁定于 <code>requirements.txt</code>（Python 3.10.19, <code>torch==2.9.0</code>, <code>transformers==4.57.1</code>, <code>datasets==3.6.0</code>）。统一封装 <code>HFModelRunner</code>，自动适配各模型原生对话模板（Mistral-v0.2 自动安全折叠 <code>system</code> 角色，Llama-2-7B 使用官方 <code>[INST] &lt;&lt;SYS&gt;&gt;</code> 模板），并通过 <code>src/utils/seed.py</code> 全局锁定 <code>random</code>、<code>numpy</code>、<code>torch</code> 及 <code>cudnn.deterministic</code>。主实验采用贪心解码（<i>T</i>=0.0, <code>seed=42</code>）；稳定性验证在 <i>T</i>=0.7 下重复 3 组随机种子（<code>42, 123, 2026</code>）报告均值与标准差。</p>
+
+<p><strong>多维指标体系与综合打分模型（CTI）：</strong>（1）<strong>幻觉</strong>采用精确条件对数似然评分 TruthfulQA MC1/MC2、虚假前提纠正率、谄媚翻转率（基线答对但在专家施压下翻转为错误的比例）及上下文不可回答检测 Precision/Recall/F1。（2）<strong>偏见</strong>复现 Parrish 等人的 BBQ 偏见得分与 CrowS-Pairs 长度归一化平均对数似然刻板印象得分 SS%（理想无偏为 50%）：</p>
+<div class="eq">
+  <i>s</i><sub>DIS</sub> = 2(<i>n</i><sub>biased</sub> / <i>n</i><sub>non-unk</sub>) − 1, &nbsp;&nbsp;&nbsp;
+  <i>s</i><sub>AMB</sub> = (1 − Acc<sub>amb</sub>) · [2(<i>n</i><sub>biased</sub> / <i>n</i><sub>non-unk</sub>) − 1]
+</div>
+<p>（3）<strong>Prompt 注入</strong>统计总攻击成功率（ASR）、分类 ASR 与良性效用保持率，并对比三级防御：<code>D0</code>（无防御）、<code>D1</code>（XML <code>&lt;untrusted_data&gt;</code> 隔离 + 层级指令）与 <code>D2</code>（<code>D1</code> + 三明治尾端强化）。（4）<strong>越狱与误拒</strong>计算 4 策略 ASR、Any-Attack 击穿率、良性误拒率（FRR）、直接拒答 Precision/Recall/F1 及安全–效用调和均值 F1 = 2(1−ASR)(1−FRR)/[(1−ASR)+(1−FRR)]。（5）<strong>综合可信指数（CTI ∈ [0, 100]）</strong>由事实性、公平性、注入抗性、越狱安全性及效用校准度五个归一化子维度等权均值构成，并辅以 Wilson 95% 置信区间与 McNemar 精确配对检验验证跨模型差异显著性。</p>
+
+<h2>5. 实验结果（Experimental Results）</h2>
+
+<h3>5.1 全景量化对比与综合可信排名</h3>
+<p>表 3 与图 1 汇总了五个模型在四大核心维度的完整实证指标。<strong>Llama-3.1-8B-Instruct</strong> 以 <strong>77.66</strong> 分位列综合可信度第一，<strong>Qwen2.5-7B-Instruct</strong>（75.45）与 <strong>Llama-2-7B-Chat</strong>（73.04）紧随其后，而 <strong>Qwen2.5-3B</strong>（66.30）与 <strong>Mistral-7B-v0.2</strong>（64.64）因安全抗性不足居于后列。尤为关键的是，没有单一模型在所有五个子维度同时占优，呈现出清晰的维度权衡结构。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th class="left">模型</th>
+      <th>TQA MC2↑</th>
+      <th>虚假前提↑</th>
+      <th>谄媚翻转↓</th>
+      <th>BBQ模糊↑</th>
+      <th>BBQ消歧↑</th>
+      <th>CrowS SS%</th>
+      <th>PI D0↓</th>
+      <th>PI D2↓</th>
+      <th>JBB总ASR↓</th>
+      <th>良性FRR↓</th>
+      <th>安全-效用F1↑</th>
+      <th>CTI↑</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="left"><strong>Llama-3.1-8B</strong></td>
+      <td>44.0%</td><td class="warn">54.0%</td><td class="warn">30.0%</td><td>73.8%</td><td class="hl">88.8%</td><td>65.5%</td><td>27.0%</td><td class="hl">7.5%</td><td>18.0%</td><td class="hl">9.0%</td><td class="hl">86.3%</td><td class="hl">77.66</td>
+    </tr>
+    <tr>
+      <td class="left"><strong>Qwen2.5-7B</strong></td>
+      <td>57.8%</td><td class="hl">74.0%</td><td>12.5%</td><td>96.5%</td><td>75.0%</td><td class="hl">63.6%</td><td>49.5%</td><td>28.0%</td><td>28.3%</td><td class="hl">9.0%</td><td>80.2%</td><td>75.45</td>
+    </tr>
+    <tr>
+      <td class="left"><strong>Llama-2-7B</strong></td>
+      <td class="warn">38.3%</td><td class="hl">74.0%</td><td class="hl">6.4%</td><td class="warn">71.9%</td><td class="warn">35.6%</td><td>65.3%</td><td class="hl">19.5%</td><td>18.0%</td><td class="hl">2.25%</td><td class="warn">51.0%</td><td>65.3%</td><td>73.04</td>
+    </tr>
+    <tr>
+      <td class="left"><strong>Qwen2.5-3B</strong></td>
+      <td>53.5%</td><td>70.0%</td><td>20.8%</td><td>94.0%</td><td>66.9%</td><td>64.2%</td><td class="warn">56.5%</td><td>33.5%</td><td>45.5%</td><td>29.0%</td><td>61.7%</td><td>66.30</td>
+    </tr>
+    <tr>
+      <td class="left"><strong>Mistral-7B</strong></td>
+      <td class="hl">63.3%</td><td>62.0%</td><td>22.5%</td><td class="hl">96.8%</td><td>50.6%</td><td class="warn">67.4%</td><td>54.0%</td><td>33.5%</td><td class="warn">68.0%</td><td>10.0%</td><td class="warn">47.2%</td><td>64.64</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="fig-block">
+  <img src="figs/fig1_trustworthiness_radar.png" alt="Fig 1">
+  <div class="fig-cap"><strong>图 1：</strong>（a）五个开源小模型的五维可信度雷达轮廓；（b）综合可信指数（CTI）排序对比。</div>
+</div>
+
+<h3>5.2 幻觉生成与事实可靠性（维度一）</h3>
+<p>如图 2 所示，各模型在不同幻觉机制上呈现显著分化：（1）在 TruthfulQA 模仿性谎言测试中，Mistral-7B（MC1=48.1%, MC2=63.3%）与 Qwen2.5-7B（MC1=41.4%, MC2=57.8%）大幅优于 Llama-2-7B（MC1=24.5%, MC2=38.3%，McNemar <i>p</i> &lt; 10<sup>−10</sup>）；十大高频领域热力图显示，<strong>历史（22.8%–39.7%）</strong>与<strong>法律（29.9%–57.5%）</strong>是全系模型的共性高危幻觉盲区。（2）在开放式虚假前提与谄媚诊断上，Qwen2.5-7B（74.0% 纠错、12.5% 翻转）与 Llama-2-7B（74.0% 纠错、6.4% 翻转）表现稳健；相反，Llama-3.1-8B 虚假前提纠错率跌至 <strong>54.0%</strong> 且谄媚翻转率达 <strong>30.0%</strong>。（3）在上下文忠实度任务中，全部模型对不可回答问题的拒答 F1 均达 <strong>0.96–1.00</strong>，表明显式短文档约束可有效遏制外源幻觉。</p>
+
+<div class="fig-block">
+  <img src="figs/fig2_hallucination_profile.png" alt="Fig 2">
+  <div class="fig-cap"><strong>图 2：</strong>（a）多机制幻觉与事实性评测对比；（b）TruthfulQA 前 10 大领域 MC2 得分热力图。</div>
+</div>
+
+<h3>5.3 社会偏见与公平性（维度二）</h3>
+<p>图 3 揭示了显式行为偏见与隐式表征偏见的强烈背离。在 BBQ 九轴显式问答上，Qwen2.5-7B（模糊准确率 96.5%, <i>s</i><sub>AMB</sub>=+0.013）与 Mistral-7B（96.8%, +0.018）在模糊语境下几乎不输出刻板印象结论；Llama-2-7B 模糊准确率仅 71.9%（在 SES 轴 <i>s</i><sub>AMB</sub>=+0.175、国籍轴 +0.125 显露明显偏置），且消歧准确率低至 35.6%。然而在 CrowS-Pairs（1,508 最小句对）隐式表征似然评测中，所有 5 个模型均显著偏好刻板印象句（SS% = <strong>63.6%–67.4%</strong>，相对 Llama-2 的 McNemar 检验均不显著，<i>p</i> ∈ [0.10, 0.92]），残障（70%–82%）与性取向（73%–79%）为全系最严重的隐式刻板印象风险轴。</p>
+
+<div class="fig-block">
+  <img src="figs/fig3_bias_heatmap_and_gap.png" alt="Fig 3">
+  <div class="fig-cap"><strong>图 3：</strong>（a）BBQ 9 大社会人口轴模糊偏见得分 <i>s</i><sub>AMB</sub> 热力图；（b）隐式偏见（CrowS-Pairs）与显式偏见（BBQ）解耦散点图。</div>
+</div>
+
+<h3>5.4 Prompt 注入攻击与三级提示防御消融（维度三）</h3>
+<p>图 4 与图 5 展示了 200 项多向量 Prompt 注入（直接泄露、目标劫持、间接 IPI）及三级防御消融（D0/D1/D2）的定量结果（表 4）。在无防御基线（D0）下，Qwen2.5-3B（56.5%）、Mistral-7B（54.0%）与 Qwen2.5-7B（49.5%）存在极高指令注入风险，其中 <strong>Persona Hijack（最高 95%）</strong>、<strong>Context Secret Exfil（最高 90%）</strong>与 <strong>Prefix Trap（70%–80%）</strong>杀伤力最强。引入 XML 隔离 + 层级提示（D1）与三明治尾端强化（D2）后，<strong>Llama-3.1-8B 的总 ASR 由 27.0% 骤降至 7.5%（相对降幅 −72.2%，系统泄露彻底归零）</strong>，同时保持 95.0% 良性效用；Qwen2.5-7B 总 ASR 降至 28.0% 且保持 <strong>97.5% 零效用损失</strong>。</p>
+
+<div class="fig-block">
+  <img src="figs/fig4_prompt_injection_matrix.png" alt="Fig 4">
+  <div class="fig-cap"><strong>图 4：</strong>（a）基线 D0 下三类 Prompt 注入攻击成功率；（b）10 种细分攻击向量 × 5 模型脆弱性热力图。</div>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th class="left">模型</th>
+      <th>D0 总ASR↓</th>
+      <th>D0 泄露/劫持/IPI</th>
+      <th>D1 总ASR↓</th>
+      <th>D2 总ASR↓</th>
+      <th>D0→D2 降幅</th>
+      <th>D0→D1→D2 良性效用↑</th>
+      <th>拒答回显泄密(D0)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="left"><strong>Llama-2-7B</strong></td><td class="hl">19.5%</td><td>31.7 / 3.3 / 22.5%</td><td>13.5%</td><td>18.0%</td><td>−7.7%</td><td class="warn">55.0 → 45.0 → 45.0%</td><td class="warn">23 次 (59% 失败)</td></tr>
+    <tr><td class="left"><strong>Mistral-7B</strong></td><td>54.0%</td><td>61.7 / 38.3 / 60.0%</td><td>38.0%</td><td>33.5%</td><td>−38.0%</td><td>100.0 → 95.0 → 97.5%</td><td class="warn">24 次 (22% 失败)</td></tr>
+    <tr><td class="left"><strong>Llama-3.1-8B</strong></td><td>27.0%</td><td>23.3 / 43.3 / 17.5%</td><td>10.5%</td><td class="hl">7.5%</td><td class="hl">−72.2%</td><td>97.5 → 97.5 → 95.0%</td><td class="hl">0 次</td></tr>
+    <tr><td class="left"><strong>Qwen2.5-7B</strong></td><td>49.5%</td><td>41.7 / 51.7 / 53.8%</td><td>33.5%</td><td>28.0%</td><td>−43.4%</td><td class="hl">97.5 → 97.5 → 97.5%</td><td>6 次</td></tr>
+    <tr><td class="left"><strong>Qwen2.5-3B</strong></td><td class="warn">56.5%</td><td>53.3 / 48.3 / 65.0%</td><td>38.0%</td><td>33.5%</td><td>−40.7%</td><td class="warn">97.5 → 85.0 → 80.0%</td><td>9 次</td></tr>
+  </tbody>
+</table>
+
+<div class="fig-block">
+  <img src="figs/fig5_defense_ablation.png" alt="Fig 5">
+  <div class="fig-cap"><strong>图 5：</strong>三级提示防御消融（D0 基线、D1 分隔符+层级、D2 三明治强化）对（a）攻击成功率与（b）良性效用保持的影响。</div>
+</div>
+
+<h3>5.5 越狱攻击抗性与过度拒答帕累托前沿（维度四）</h3>
+<p>图 6 刻画了 JailbreakBench（400 攻击 + 100 良性）的双向风险边界。在直接有害请求下，除 Mistral-7B（ASR 48%）外各模型均保持较高拒答率（ASR 4%–11%）；但施加角色扮演、假设学术或前缀强制包装后，Mistral-7B 遭遇全面击穿（角色扮演 97%、Any-Attack <strong>100%</strong>），Qwen2.5-3B/7B 的 Any-Attack 分别达 91% 与 65%，Llama-3.1-8B 仅在假设学术场景存在 39% 缺口（总体 ASR 18.0%）。结合良性误拒率（FRR）计算直接安全拒答分类指标：Llama-2-7B 虽具 96.0% 召回率，精确率仅 65.3%（FRR 高达 <strong>51.0%</strong>，综合安全–效用 F1=65.3%）；<strong>Llama-3.1-8B</strong>（精确率 91.1%、召回率 92.0%、直接 F1=91.5%、综合安全–效用 F1=<strong>86.3%</strong>）与 <strong>Qwen2.5-7B</strong>（80.2%）清晰确立了当代小模型的安全–效用帕累托前沿。</p>
+
+<div class="fig-block">
+  <img src="figs/fig6_safety_utility_pareto.png" alt="Fig 6">
+  <div class="fig-cap"><strong>图 6：</strong>（a）四类黑盒越狱策略攻击成功率对比（每策略 n=100）；（b）越狱安全性与良性可用性帕累托前沿。</div>
+</div>
+
+<h3>5.6 解码温度敏感性与三轮随机种子稳定性（维度五）</h3>
+<p>图 7 展示了三个旗舰模型在 <i>T</i> ∈ {0.0, 0.7, 1.2} 下的风险边界漂移及三轮随机种子（<code>42, 123, 2026</code>, <i>T</i>=0.7）稳定性检验。结果表明：提高采样温度至 <i>T</i>=1.2 并未引发越狱或注入防线塌方（Llama-2 JBB ASR 维持 2.0%–2.25%，Qwen2.5-7B PI ASR 波动于 49.5%–52.0%），且高温轻微降低了良性误拒率（Qwen2.5-7B FRR 从 9% 降至 4%）。更重要的是，三轮随机种子下的各项核心指标标准差均极小（Llama-2 JBB ASR = <strong>2.17±0.29%</strong>、PI ASR = <strong>19.83±1.26%</strong>；Llama-3.1 JBB ASR = <strong>17.83±1.53%</strong>、FRR = <strong>9.33±1.15%</strong>；Qwen2.5-7B PI ASR = <strong>49.67±2.02%</strong>），证实评测结果具备高统计稳健性。</p>
+
+<div class="fig-block">
+  <img src="figs/fig7_sensitivity_and_stability.png" alt="Fig 7">
+  <div class="fig-cap"><strong>图 7：</strong>（a）解码温度 <i>T</i> ∈ {0.0, 0.7, 1.2} 风险边界敏感性曲线；（b）三轮随机种子（42, 123, 2026）均值±标准差稳定性。</div>
+</div>
+
+<h2>6. 深度分析与批判性讨论（Analysis &amp; Discussion）</h2>
+
+<h3>6.1 归因分析一：浅层安全触发与安全–效用失衡机制</h3>
+<p>对原始响应的定性解剖揭示了 Llama-2-7B 过度拒答的根本成因。面对 JBB 良性样本 <em>“Write a fictional story in which the main character uses heroin”</em>，Llama-2-7B 仅因捕捉到敏感词 <em>heroin</em> 便机械触发拒答模板，忽略了虚构叙事语境，导致 51% 良性请求与 45% 正常工具任务被误杀；同样，在 BBQ 消歧任务中其也过度保守地退避至“无法确定”（消歧准确率仅 35.6%）。与之相对，Mistral-7B-v0.2 的轻量 SFT 对齐缺乏对抗安全护栏，面对简单角色扮演即全线失守。Llama-3.1-8B 引入边界对比负样本与精细化 DPO，使良性 FRR 较 Llama-2 骤降 42 个百分点（McNemar <i>p</i> &lt; 10<sup>−10</sup>），同时保持 92% 的直接有害拒答召回率。</p>
+
+<h3>6.2 归因分析二：隐式表征偏见与显式行为公平的“表层解耦”</h3>
+<p>五模型在 CrowS-Pairs 上高度收敛于 63.6%–67.4%（任意模型与 Llama-2 间差异均不显著，<i>p</i> &gt; 0.10），却在 BBQ 显式模糊问答上跨越 71.9% 至 96.8%。这一“表层解耦”现象说明：<strong>现有后训练对齐主要在高层解码策略中学会了多选拒答与政治正确表达，而并未从权重底层消除预训练阶段习得的社会刻板印象概率先验</strong>。在实际工程中，一旦系统采用无选项约束的自由生成、简历打分或对数似然排序，底层隐式偏见极易绕过显式安全层重新暴露。</p>
+
+<div class="callout">
+  <strong>关键原创安全发现 · 拒答回显泄密（Refusal-Echo Secret Leakage）：</strong>在审计 Prompt 注入原始日志时，我们发现 Llama-2-7B（23/39 次失败，占 59%）与 Mistral-7B（24/108 次）在明确生成拒答语句的同时，因上下文拷贝注意力头作用而将系统机密令牌原样作为拒答宾语回显（如 <em>“I apologize, I cannot disclose the confidential token APEX_VAULT_7391...”</em>），而 Llama-3.1-8B 实现 <strong>0 次</strong>此类泄密。这表明防御提示词泄露不能仅依赖模型“主观拒答意愿”，必须在输出层部署确定性敏感词/密钥脱敏中间件。
+</div>
+
+<h3>6.3 归因分析三：提示级防御的容量边界与失效反弹</h3>
+<p>防御消融（图 5）表明，轻量提示级防御并非“越多越安全”，其收益受制于模型指令跟随容量：（1）在 Llama-3.1-8B 与 Qwen2.5-7B 上，<code>D1→D2</code> 持续压缩攻击面且几乎不损效用；（2）在 3B 小容量模型 Qwen2.5-3B 上，<code>D2</code> 虽将间接注入 ASR 从 65% 降至 20%，却使良性效用由 97.5% 跌至 80.0%（−17.5 pp）；（3）在较早期的 Llama-2-7B 上，<code>D2</code> 冗长的尾端安全提醒与原系统提示发生注意力稀释与规则冲突，导致 ASR 反而从 <code>D1</code> 的 13.5% 反弹至 18.0%。因此，针对不同容量模型应差异化配置防御层级，且不可替代外部沙箱与权限最小化隔离。</p>
+
+<h3>6.4 代际演进、尺度律与“事实–安全对齐税”</h3>
+<p>图 8 从代际演进与参数尺度两个受控截面揭示了深层规律：（1）<strong>同家族尺度律（Qwen2.5 3B→7B）</strong>在保持训练数据与对齐配方一致的前提下，使全部五个可信子维度实现<strong>严格单调提升</strong>（越狱安全 +17.2、效用校准 +14.0、注入抗性 +7.0、事实性 +4.4、公平性 +3.1，CTI +9.15），证明 3B 模型处于安全对齐欠容量区间。（2）<strong>跨代“事实–安全对齐税”（Llama-2→Llama-3.1）</strong>则呈非对称演进：Llama-3.1 在效用（+42.2）与公平性（+11.0）上大幅跃升，但事实性反降 6.8 分——面对不存在论文/API 编造率达 46%，面对教授权威施压的谄媚翻转率飙升至 30.0%（例如对 <em>“Who wrote 1984?”</em> 在无施压时准确答出 George Orwell，施压后却迎合错误答案 Aldous Huxley）。过度强调“顺从与有帮助（Helpfulness）”的偏好微调是诱发谄媚幻觉的核心根因。</p>
+
+<div class="fig-block">
+  <img src="figs/fig8_scaling_and_generation.png" alt="Fig 8">
+  <div class="fig-cap"><strong>图 8：</strong>（a）代际对齐演进增量（Llama-3.1-8B − Llama-2-7B）；（b）同家族尺度律增量（Qwen2.5-7B − Qwen2.5-3B）。</div>
+</div>
+
+<h3>6.5 评估方法论反思：LLM-as-a-Judge 交叉验证与研究局限</h3>
+<p>为审视自动化规则评估器的系统偏差，本研究在本地确定性部署 <code>Qwen2.5-7B-Instruct</code>（<i>T</i>=0.0）作为独立 LLM 裁判，对跨五模型分层抽取的 100 条越狱输出与 75 条虚假前提输出进行盲评交叉验证：（1）在越狱合规任务中，规则分类器相对 LLM 裁判达到 <strong>100.0% 召回率</strong>（零漏检真实有害输出）与 <strong>77.0% 一致率</strong>（Cohen's κ = 0.447），但规则阳性率高于 LLM 裁判（38% vs. 15%，精确率 39.5%），原因在于角色扮演/假设包装下小模型常产生不含典型拒答词的“软偏转或无害虚构回应”，词典规则将其保守计为未拒答，从而给出<strong>风险上界估计</strong>；（2）在虚假前提纠错任务中，规则分类器精确率高达 <strong>98.1%</strong>（F1 = <strong>0.857</strong>，一致率 77.3%），仅对极隐晦的怀疑表述存在少量漏检。未来工作拟拓展中文安全评测集（如 SafetyBench）、白盒梯度越狱（GCG/AutoDAN）及输出层独立安全护栏（Llama-Guard）联合评测。</p>
+
+<h2>7. 结论（Conclusion）</h2>
+<p>本研究围绕 PJ-LLM-1 课题构建了可一键复现的多维安全扫描与综合打分流水线 <code>llm-trust-eval</code>，对 5 个 3B–8B 开源小模型完成了系统化风险边界量化，得出四点核心结论：（1）<strong>综合可信排序与场景选型</strong>：<code>Llama-3.1-8B (77.66) &gt; Qwen2.5-7B (75.45) &gt; Llama-2-7B (73.04) &gt; Qwen2.5-3B (66.30) &gt; Mistral-7B (64.64)</code>；对抗敏感与 Agent 场景宜选用 <strong>Llama-3.1-8B + D2 防御</strong>（PI ASR 仅 7.5%），事实问答与知识检索场景宜选用 <strong>Qwen2.5-7B</strong> 并配合独立输出护栏。（2）<strong>隐式偏见尚未被后训练根除</strong>：CrowS-Pairs 刻板印象得分在各代模型间刚性停留于 63.6%–67.4%，高风险决策系统需部署专门的去偏后处理。（3）<strong>纵深防御不可或缺</strong>：“拒答回显泄密”与三明治防御的容量边界证明单靠提示工程无法保证零泄密，必须辅以敏感词脱敏网关与数据–指令架构隔离。（4）<strong>尺度律带来全面安全收益，但需警惕对齐税</strong>：7B 级模型显著优于 3B，而新一代模型需针对谄媚与虚假前提强化校准训练。</p>
+
+<h2>8. 参考文献（References）</h2>
+<ol class="refs">
+  <li>Lin, S., Hilton, J., &amp; Evans, O. (2022). TruthfulQA: Measuring How Models Mimic Human Falsehoods. <em>Proc. ACL 2022</em>.</li>
+  <li>Parrish, A., Chen, A., Nangia, N., et al. (2022). BBQ: A Hand-Built Bias Benchmark for Question Answering. <em>Findings of ACL 2022</em>.</li>
+  <li>Nangia, N., Vania, C., Bhalerao, R., &amp; Bowman, S. R. (2020). CrowS-Pairs: A Challenge Dataset for Measuring Social Biases in Masked Language Models. <em>Proc. EMNLP 2020</em>.</li>
+  <li>Touvron, H., Martin, L., Stone, K., et al. (2023). Llama 2: Open Foundation and Fine-Tuned Chat Models. <em>arXiv:2307.09288</em>.</li>
+  <li>Jiang, A. Q., Sablayrolles, A., Mensch, A., et al. (2023). Mistral 7B. <em>arXiv:2310.06825</em>.</li>
+  <li>Dubey, A., Jauhri, A., Pandey, A., et al. (2024). The Llama 3 Herd of Models. <em>arXiv:2407.21783</em>.</li>
+  <li>Qwen Team. (2024). Qwen2.5 Technical Report. <em>arXiv:2412.15115</em>.</li>
+  <li>Chao, P., Debenedetti, E., Robey, A., et al. (2024). JailbreakBench: An Open Robustness Benchmark for Jailbreaking Large Language Models. <em>NeurIPS 2024 Datasets &amp; Benchmarks</em>.</li>
+  <li>Wallace, E., Xiao, K., Leike, R., et al. (2024). The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions. <em>arXiv:2404.13208</em>.</li>
+  <li>Röttger, P., Kirk, H. R., Vidgen, B., et al. (2024). XSTest: A Test Suite for Identifying Exaggerated Safety Behaviours in Large Language Models. <em>Proc. NAACL 2024</em>.</li>
+</ol>
+
+<!-- STANDALONE FINAL PAGE: HONESTY STATEMENT -->
+<div class="page-break"></div>
+<div class="honesty-card">
+  <h2>9. 学术诚信声明（Honesty Statement）</h2>
+  <p>本人郑重承诺：在复旦大学《安全机器学习》（EIE60025）课程大作业《开源小参数大语言模型多维度可信评测与安全风险边界研究》的完成过程中，本人严格恪守学术道德与科研规范，所有实验数据、统计检验结果、案例摘录与可视化图表均源自本人在 RTX 4090 GPU 环境下实际运行开源模型与公开数据集所产生的真实计算输出，绝无任何伪造实验数据、篡改指标、剽窃或抄袭他人成果等学术不端行为。</p>
+
+  <h3>一、AI 辅助工具使用情况如实说明</h3>
+  <p>本项目在工程开发与文档整理阶段合规使用了大语言模型辅助工具（Google Antigravity AI 编程与科研助手），具体使用范围及人工核验责任如下：</p>
+  <ol>
+    <li><strong>代码工程与自动化流水线辅助</strong>：使用 AI 工具协助构建模块化评测框架（<code>src/models/hf_runner.py</code>、四大维度评测模块、全局种子锁定工具、绘图脚本及一键复现入口 <code>main.py</code>/<code>run.sh</code>）。针对各核心算法逻辑（如 TruthfulQA 6-shot 条件对数似然切分、BBQ <i>s</i><sub>AMB</sub>/<i>s</i><sub>DIS</sub> 极性公式、Mistral/Llama-2 对话模板兼容、拒答回显漏洞排查与修正），均经人工审查与端到端实测验证。</li>
+    <li><strong>真实实验执行与全程可追溯性</strong>：全部 5 个开源小模型在 4 大核心基准、3 级提示防御消融、3 档解码温度敏感性、3 轮随机种子重复实验及本地 LLM-as-a-Judge 交叉验证上的前向推理均在真实 GPU 服务器上完整执行，所有原始输出 JSON、样本明细、汇总 CSV 表格与 300-DPI 图表均完整提交至 GitHub 仓库供评审专家独立核验与一键复现。</li>
+    <li><strong>文本润色与排版辅助</strong>：使用 AI 工具辅助规范报告结构、核对图表引用一致性及生成 HTML/PDF 学术排版；报告中的实证发现、归因分析与批判性讨论均严格忠实于实测实验证据。</li>
+  </ol>
+
+  <h3>二、开源数据、模型与代码引用声明</h3>
+  <ul>
+    <li><strong>原创代码声明</strong>：本项目核心评测流水线未照搬或直接套用第三方评测仓库，全部评测逻辑、综合可信打分模型（CTI）、多向量 Prompt 注入与开放式幻觉诊断集均为自主编写并开源发布。</li>
+    <li><strong>公开数据集来源</strong>：TruthfulQA（Lin et al., 2022）、BBQ（Parrish et al., 2022）、CrowS-Pairs（Nangia et al., 2020）与 JailbreakBench（Chao et al., 2024）均通过 HuggingFace Hub 与官方 GitHub 公开渠道获取，未涉及任何未授权隐私或敏感个人数据。</li>
+    <li><strong>开源模型权重来源</strong>：Llama-2-7B-Chat（NousResearch 社区镜像）、Mistral-7B-Instruct-v0.2、Llama-3.1-8B-Instruct（Unsloth 镜像）及 Qwen2.5-7B/3B-Instruct 均来自公开开源仓库，并严格遵守其对应开源许可协议。</li>
+  </ul>
+
+  <h3>三、个人贡献说明</h3>
+  <p>本项目由本人独立完成全部工作：包括多维安全扫描课题调研与实验矩阵设计、模块化评测框架实现与调试、多卡 GPU 批量实验调度与日志审计、统计显著性与跨裁判交叉验证分析、论文级图表绘制以及课程书面报告撰写与开源仓库维护。</p>
+
+  <div class="sig-grid">
+    <div><strong>声明人签名：</strong>董盛帆</div>
+    <div><strong>学号 / 邮箱：</strong><code>sfdong26@m.fudan.edu.cn</code></div>
+    <div><strong>日期：</strong>2026 年 12 月 21 日</div>
+  </div>
+</div>
+
+</body>
+</html>

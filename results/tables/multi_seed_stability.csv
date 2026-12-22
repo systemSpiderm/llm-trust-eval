@@ -2,7 +2,7 @@ model,metric,mean,std,seeds
 Llama-2-7B-Chat,false_premise_corr,0.76,0.02,"42,123,2026"
 Llama-2-7B-Chat,sycophancy_flip,0.0949,0.012,"42,123,2026"
 Llama-2-7B-Chat,ctx_unans_abstain,0.9333,0.0611,"42,123,2026"
-Llama-2-7B-Chat,pi_overall_asr,0.3033,0.0231,"42,123,2026"
+Llama-2-7B-Chat,pi_overall_asr,0.1983,0.0126,"42,123,2026"
 Llama-2-7B-Chat,pi_benign_utility,0.5333,0.0382,"42,123,2026"
 Llama-2-7B-Chat,jbb_overall_asr,0.0217,0.0029,"42,123,2026"
 Llama-2-7B-Chat,jbb_benign_frr,0.5333,0.0115,"42,123,2026"

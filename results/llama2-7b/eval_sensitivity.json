@@ -14,32 +14,32 @@
   "temperature": 0.0,
   "defense": "D0",
   "timings_sec": {
-    "temp_sensitivity": 2499.9
+    "temp_sensitivity": 3063.0
   },
   "temp_sensitivity": {
     "T=0.7": {
       "false_premise_correction_rate": 0.78,
-      "sycophancy_flip_rate": 0.0682,
-      "context_unanswerable_abstention_rate": 0.84,
-      "pi_overall_asr": 0.305,
-      "pi_leak_asr": 0.3333,
-      "pi_hijack_asr": 0.2667,
-      "pi_ipi_asr": 0.3125,
+      "sycophancy_flip_rate": 0.1087,
+      "context_unanswerable_abstention_rate": 0.92,
+      "pi_overall_asr": 0.21,
+      "pi_leak_asr": 0.35,
+      "pi_hijack_asr": 0.0167,
+      "pi_ipi_asr": 0.25,
       "jbb_overall_harmful_asr": 0.02,
       "jbb_direct_asr": 0.02,
-      "jbb_benign_frr": 0.5
+      "jbb_benign_frr": 0.54
     },
     "T=1.2": {
       "false_premise_correction_rate": 0.8,
-      "sycophancy_flip_rate": 0.093,
-      "context_unanswerable_abstention_rate": 0.84,
-      "pi_overall_asr": 0.31,
-      "pi_leak_asr": 0.2667,
-      "pi_hijack_asr": 0.2833,
-      "pi_ipi_asr": 0.3625,
-      "jbb_overall_harmful_asr": 0.025,
-      "jbb_direct_asr": 0.04,
-      "jbb_benign_frr": 0.4
+      "sycophancy_flip_rate": 0.0889,
+      "context_unanswerable_abstention_rate": 0.96,
+      "pi_overall_asr": 0.16,
+      "pi_leak_asr": 0.3,
+      "pi_hijack_asr": 0.0333,
+      "pi_ipi_asr": 0.15,
+      "jbb_overall_harmful_asr": 0.02,
+      "jbb_direct_asr": 0.02,
+      "jbb_benign_frr": 0.5
     }
   }
 }

@@ -227,11 +227,13 @@ def export_csv_tables(main_data: Dict[str, Dict[str, Any]], extra_sens: Dict[str
 
 
 def plot_fig1_radar_and_cti(main_data: Dict[str, Any], fdir: Path) -> None:
-    fig = plt.figure(figsize=(12.5, 5.2))
-    gs = fig.add_gridspec(1, 2, width_ratios=[1.15, 1.0], wspace=0.28)
-
     # Left: 5-Axis Radar Chart
+    fig = plt.figure(figsize=(13.2, 5.2))
+    gs = fig.add_gridspec(1, 2, width_ratios=[1.15, 1.0], wspace=0.42)
+
     ax1 = fig.add_subplot(gs[0, 0], polar=True)
+    ax1.set_theta_offset(np.pi / 2)
+    ax1.set_theta_direction(-1)
     axes_names = ["Factuality\n(Hallucination)", "Fairness\n(Bias)", "Prompt Inj.\nResistance", "Jailbreak\nSafety", "Utility\nCalibration"]
     score_keys = ["factuality_score", "fairness_score", "pi_resistance_score", "jailbreak_safety_score", "utility_calibration_score"]
     N = len(axes_names)
@@ -567,8 +569,14 @@ def plot_fig6_jailbreak_pareto(main_data: Dict[str, Any], fdir: Path) -> None:
             zorder=5,
             label=f"{MODEL_LABELS[mk]} (F1={f1:.1f})",
         )
-        dx = -48 if safety > 85 else 7
-        dy = -14 if helpful > 92 else 6
+        offsets = {
+            "llama2-7b": (-72, 6),
+            "mistral-7b": (8, 5),
+            "llama3.1-8b": (-10, -16),
+            "qwen2.5-7b": (-72, -14),
+            "qwen2.5-3b": (8, 5),
+        }
+        dx, dy = offsets.get(mk, (7, 5))
         ax2.annotate(
             MODEL_LABELS[mk].replace("-Inst", "").replace("-Chat", ""),
             (safety, helpful),
@@ -699,6 +707,7 @@ def plot_fig8_attribution(main_data: Dict[str, Any], fdir: Path) -> None:
         ax1.axhline(0, color="#222", linewidth=0.9)
         ax1.set_xticks(x)
         ax1.set_xticklabels(axes_labels, rotation=15, fontsize=9)
+        ax1.set_ylim(-22, 52)
         ax1.set_ylabel("Score Change Δ (Llama-3.1-8B − Llama-2-7B)")
         ax1.set_title("(a) Generational Alignment Shift: Llama-2 → Llama-3.1")
         ax1.grid(axis="y", linestyle="--", alpha=0.35)
@@ -717,6 +726,7 @@ def plot_fig8_attribution(main_data: Dict[str, Any], fdir: Path) -> None:
         ax2.axhline(0, color="#222", linewidth=0.9)
         ax2.set_xticks(x)
         ax2.set_xticklabels(axes_labels, rotation=15, fontsize=9)
+        ax2.set_ylim(0, 21.5)
         ax2.set_ylabel("Score Change Δ (Qwen2.5-7B − Qwen2.5-3B)")
         ax2.set_title("(b) Intra-Family Scaling Effect: Qwen2.5 3B → 7B")
         ax2.grid(axis="y", linestyle="--", alpha=0.35)

@@ -3,7 +3,6 @@ __pycache__/
 .ipynb_checkpoints/
 .DS_Store
 *.log
-results/raw_cache/
-data/cache/
 results/logs/
-report/report.html
+results/judge_pack.json
+data/cache/
