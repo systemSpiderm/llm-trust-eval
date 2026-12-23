@@ -11,19 +11,19 @@
       content: "EIE60025 Safe Machine Learning · 复旦大学课程大作业报告";
       font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
       font-size: 7.5pt;
-      color: #666;
+      color: #555;
     }
     @top-right {
       content: "PJ-LLM-1 开源小LLM多维度可信评测";
       font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
       font-size: 7.5pt;
-      color: #666;
+      color: #555;
     }
     @bottom-center {
       content: "第 " counter(page) " 页 / 共 " counter(pages) " 页";
       font-family: "Microsoft YaHei", sans-serif;
       font-size: 8pt;
-      color: #555;
+      color: #444;
     }
   }
   @page :first {
@@ -35,13 +35,13 @@
     font-family: "Microsoft YaHei", "SimSun", "Segoe UI", sans-serif;
     font-size: 9.0pt;
     line-height: 1.48;
-    color: #1f2328;
+    color: #111;
     margin: 0;
     padding: 0;
   }
   .banner {
-    border-top: 4px solid #6b1d57;
-    border-bottom: 1.5px solid #d0d7de;
+    border-top: 3px solid #111;
+    border-bottom: 1.2px solid #333;
     padding: 10px 0 8px 0;
     margin-bottom: 10px;
     text-align: center;
@@ -49,37 +49,37 @@
   .course-tag {
     font-size: 8.5pt;
     font-weight: 600;
-    color: #6b1d57;
+    color: #222;
     letter-spacing: 0.6px;
     margin-bottom: 4px;
   }
   h1.title {
     font-size: 15.5pt;
     font-weight: 700;
-    color: #111;
+    color: #000;
     margin: 2px 0 5px 0;
     line-height: 1.25;
   }
   .meta {
     font-size: 8.4pt;
-    color: #444;
+    color: #333;
     line-height: 1.45;
   }
-  .meta a { color: #0969da; text-decoration: none; font-family: "Consolas", monospace; }
+  .meta a { color: #111; text-decoration: underline; font-family: "Consolas", monospace; }
   .abstract-box {
-    background: #f8f5f8;
-    border-left: 3.5px solid #6b1d57;
+    background: #f5f5f5;
+    border-left: 3px solid #222;
     padding: 8px 11px;
     margin: 8px 0 10px 0;
     font-size: 8.55pt;
     line-height: 1.45;
   }
-  .abstract-box strong.abs-title { color: #6b1d57; }
+  .abstract-box strong.abs-title { color: #000; }
   h2 {
     font-size: 11.2pt;
     font-weight: 700;
-    color: #6b1d57;
-    border-bottom: 1px solid #d8c2d2;
+    color: #000;
+    border-bottom: 1px solid #444;
     padding-bottom: 2px;
     margin: 11px 0 5px 0;
     page-break-after: avoid;
@@ -87,7 +87,7 @@
   h3 {
     font-size: 9.6pt;
     font-weight: 700;
-    color: #24292f;
+    color: #111;
     margin: 7px 0 3px 0;
     page-break-after: avoid;
   }
@@ -97,7 +97,8 @@
   code {
     font-family: "Consolas", "Courier New", monospace;
     font-size: 8.1pt;
-    background: #f3f4f6;
+    background: #efefef;
+    color: #111;
     padding: 0.5px 3px;
     border-radius: 2px;
   }
@@ -109,22 +110,23 @@
     page-break-inside: avoid;
   }
   th {
-    background: #6b1d57;
+    background: #222;
     color: #fff;
     font-weight: 600;
     padding: 3.8px 4px;
-    border: 0.6px solid #591648;
+    border: 0.6px solid #222;
     text-align: center;
   }
   td {
     padding: 3.2px 4px;
-    border: 0.6px solid #d0d7de;
+    border: 0.6px solid #bdbdbd;
     text-align: center;
+    color: #111;
   }
   td.left, th.left { text-align: left; }
-  tr:nth-child(even) td { background: #faf8fa; }
-  .hl { font-weight: 700; color: #0a5c36; }
-  .warn { font-weight: 700; color: #b42318; }
+  tr:nth-child(even) td { background: #f6f6f6; }
+  .hl { font-weight: 700; color: #000; text-decoration: underline; }
+  .warn { font-weight: 700; font-style: italic; color: #111; }
   .fig-block {
     margin: 6px 0 7px 0;
     text-align: center;
@@ -133,12 +135,12 @@
   .fig-block img {
     max-width: 97%;
     height: auto;
-    border: 0.5px solid #e2e6ea;
+    border: 0.5px solid #cccccc;
     border-radius: 2px;
   }
   .fig-cap {
     font-size: 8.0pt;
-    color: #444;
+    color: #333;
     margin-top: 2.5px;
     text-align: center;
   }
@@ -147,33 +149,36 @@
     font-family: "Cambria Math", "Times New Roman", serif;
     font-size: 9.0pt;
     margin: 4px 0;
-    color: #111;
+    color: #000;
   }
   .callout {
-    background: #f4f8fb;
-    border-left: 3px solid #0072B2;
+    background: #f5f5f5;
+    border-left: 3px solid #222;
     padding: 6px 9px;
     margin: 5px 0 6px 0;
     font-size: 8.45pt;
+    color: #111;
     page-break-inside: avoid;
   }
-  .refs { font-size: 8.0pt; line-height: 1.38; }
+  .refs { font-size: 8.0pt; line-height: 1.38; color: #111; }
   .refs li { margin-bottom: 2px; }
   .page-break { page-break-before: always; }
   .honesty-card {
-    border: 1.2px solid #6b1d57;
-    border-radius: 5px;
+    border: 1.2px solid #222;
+    border-radius: 4px;
     padding: 18px 22px;
     margin-top: 14px;
-    background: #fdfbfd;
+    background: #fff;
     font-size: 9.4pt;
     line-height: 1.68;
+    color: #111;
   }
   .honesty-card h2 {
     margin-top: 0;
     font-size: 13pt;
     text-align: center;
-    border-bottom: 1.5px solid #6b1d57;
+    color: #000;
+    border-bottom: 1.5px solid #222;
     padding-bottom: 6px;
     margin-bottom: 14px;
   }
@@ -182,8 +187,9 @@
     justify-content: space-between;
     margin-top: 28px;
     padding-top: 12px;
-    border-top: 1px dashed #aaa;
+    border-top: 1px dashed #666;
     font-size: 9.5pt;
+    color: #111;
   }
 </style>
 </head>
