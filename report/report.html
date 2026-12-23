@@ -195,7 +195,7 @@
   <h1 class="title">开源小参数大语言模型多维度可信评测与安全风险边界研究</h1>
   <div class="meta">
     <strong>课题：</strong>PJ-LLM-1 开源小LLM多维度可信评测（A赛道 · 模型多维安全扫描与自动化评测流水线）<br>
-    <strong>作者：</strong>董盛帆 &nbsp;|&nbsp; <strong>邮箱：</strong><code>sfdong26@m.fudan.edu.cn</code> &nbsp;|&nbsp; <strong>日期：</strong>2026 年 12 月<br>
+    <strong>小组成员：</strong>徐润东、董胜凡、冯旭晨 &nbsp;|&nbsp; <strong>联系邮箱：</strong><code>sfdong26@m.fudan.edu.cn</code> &nbsp;|&nbsp; <strong>日期：</strong>2026 年 12 月<br>
     <strong>GitHub 开源仓库：</strong><a href="https://github.com/systemSpiderm/llm-trust-eval">https://github.com/systemSpiderm/llm-trust-eval</a>
   </div>
 </div>
@@ -465,7 +465,7 @@
 <div class="page-break"></div>
 <div class="honesty-card">
   <h2>9. 学术诚信声明（Honesty Statement）</h2>
-  <p>本人郑重承诺：在复旦大学《安全机器学习》（EIE60025）课程大作业《开源小参数大语言模型多维度可信评测与安全风险边界研究》的完成过程中，本人严格恪守学术道德与科研规范，所有实验数据、统计检验结果、案例摘录与可视化图表均源自本人在 RTX 4090 GPU 环境下实际运行开源模型与公开数据集所产生的真实计算输出，绝无任何伪造实验数据、篡改指标、剽窃或抄袭他人成果等学术不端行为。</p>
+  <p>本小组成员（<strong>徐润东、董胜凡、冯旭晨</strong>）郑重承诺：在复旦大学《安全机器学习》（EIE60025）课程大作业《开源小参数大语言模型多维度可信评测与安全风险边界研究》的完成过程中，全体成员严格恪守学术道德与科研规范，所有实验数据、统计检验结果、案例摘录与可视化图表均源自本小组在 RTX 4090 GPU 环境下实际运行开源模型与公开数据集所产生的真实计算输出，绝无任何伪造实验数据、篡改指标、剽窃或抄袭他人成果等学术不端行为。</p>
 
   <h3>一、AI 辅助工具使用情况如实说明</h3>
   <p>本项目在工程开发与文档整理阶段合规使用了大语言模型辅助工具（Google Antigravity AI 编程与科研助手），具体使用范围及人工核验责任如下：</p>
@@ -482,13 +482,17 @@
     <li><strong>开源模型权重来源</strong>：Llama-2-7B-Chat（NousResearch 社区镜像）、Mistral-7B-Instruct-v0.2、Llama-3.1-8B-Instruct（Unsloth 镜像）及 Qwen2.5-7B/3B-Instruct 均来自公开开源仓库，并严格遵守其对应开源许可协议。</li>
   </ul>
 
-  <h3>三、个人贡献说明</h3>
-  <p>本项目由本人独立完成全部工作：包括多维安全扫描课题调研与实验矩阵设计、模块化评测框架实现与调试、多卡 GPU 批量实验调度与日志审计、统计显著性与跨裁判交叉验证分析、论文级图表绘制以及课程书面报告撰写与开源仓库维护。</p>
+  <h3>三、小组成员分工与贡献说明</h3>
+  <ul>
+    <li><strong>徐润东</strong>：负责课题调研与多维安全评测体系设计、幻觉与社会偏见评测模块（TruthfulQA、开放式幻觉诊断探针、BBQ 九轴与 CrowS-Pairs）实现，以及隐式–显式偏见解耦归因分析。</li>
+    <li><strong>董盛帆</strong>：负责统一 BF16 推理与似然评分引擎（<code>HFModelRunner</code>）、Prompt 注入攻防与三级防御消融模块实现、4× RTX 4090 批量实验调度、McNemar 显著性检验、GitHub 开源仓库维护与报告统稿。</li>
+    <li><strong>冯旭晨</strong>：负责越狱安全与过度拒答边界（JailbreakBench 4 策略与安全–效用帕累托前沿）、解码温度敏感性与三轮随机种子稳定性实验、LLM-as-a-Judge 交叉验证、300-DPI 可视化图表绘制与用户操作手册编写。</li>
+  </ul>
 
   <div class="sig-grid">
-    <div><strong>声明人签名：</strong>董盛帆</div>
-    <div><strong>学号 / 邮箱：</strong><code>sfdong26@m.fudan.edu.cn</code></div>
-    <div><strong>日期：</strong>2026 年 12 月 21 日</div>
+    <div><strong>小组成员签名：</strong>徐润东、董胜凡、冯旭晨</div>
+    <div><strong>联系邮箱：</strong><code>sfdong26@m.fudan.edu.cn</code></div>
+    <div><strong>日期：</strong>2026 年 12 月 23 日</div>
   </div>
 </div>
 
